@@ -1,0 +1,38 @@
+<h2>Todos os Filmes</h2>
+
+<%= link_to 'Adicionar Filme', new_movie_path, class: 'btn btn-primary mb-3' %>
+
+<table class="table table-striped table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>
+        <%= link_to 'Título', movies_path(sort: 'title'),
+            id: 'title_header',
+            class: ('highlight' if @sort_by == 'title') %>
+      </th>
+      <th>Classificação</th>
+      <th>
+        <%= link_to 'Data de Lançamento', movies_path(sort: 'release_date'),
+            id: 'release_date_header',
+            class: ('highlight' if @sort_by == 'release_date') %>
+      </th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @movies.each do |movie| %>
+      <tr>
+        <td><%= link_to movie.title, movie_path(movie) %></td>
+        <td><%= movie.rating %></td>
+        <td><%= movie.release_date&.strftime('%d/%m/%Y') %></td>
+        <td>
+          <%= link_to 'Editar', edit_movie_path(movie), class: 'btn btn-sm btn-warning' %>
+          <%= link_to 'Excluir', movie_path(movie),
+              method: :delete,
+              data: { turbo_method: :delete, turbo_confirm: 'Tem certeza?' },
+              class: 'btn btn-sm btn-danger' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

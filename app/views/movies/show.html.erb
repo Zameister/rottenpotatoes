@@ -1,0 +1,14 @@
+<div class="card">
+  <div class="card-body">
+    <h2 class="card-title"><%= @movie.title %></h2>
+
+    <ul class="list-group list-group-flush mb-3">
+      <li class="list-group-item"><strong>Classificação:</strong> <%= @movie.rating %></li>
+      <li class="list-group-item"><strong>Data de Lançamento:</strong> <%= @movie.release_date&.strftime('%d/%m/%Y') %></li>
+      <li class="list-group-item"><strong>Descrição:</strong> <%= @movie.description %></li>
+    </ul>
+
+    <%= link_to 'Editar', edit_movie_path(@movie), class: 'btn btn-warning' %>
+    <%= link_to 'Voltar à Lista', movies_path, class: 'btn btn-primary' %>
+  </div>
+</div>

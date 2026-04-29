@@ -1,0 +1,36 @@
+# Ignorar secrets e credenciais
+/config/master.key
+/config/credentials.yml.enc
+
+# Banco de dados local
+/db/*.sqlite3
+/db/*.sqlite3-*
+
+# Log files
+/log/*
+!/log/.keep
+
+# Tmp
+/tmp/*
+!/tmp/.keep
+!/tmp/pids
+!/tmp/pids/.keep
+
+# Bundler
+/.bundle
+
+# Node modules (se usar)
+/node_modules
+
+# Storage (Active Storage)
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+
+# Propshaft
+/public/assets
+
+# Outros
+.DS_Store
+.byebug_history

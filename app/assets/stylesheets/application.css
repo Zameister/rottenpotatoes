@@ -1,0 +1,44 @@
+/*
+ * RottenPotatoes - Application Stylesheet
+ */
+
+body {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Cabeçalho da aplicação */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+/* Links dos cabeçalhos da tabela de filmes */
+th a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+th a:hover {
+  color: #ffc107;
+  text-decoration: underline;
+}
+
+/* Coluna ordenada ativamente - destaque visual */
+th a.highlight {
+  color: #ffc107;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* Espaçamento geral */
+.container {
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+/* Flash messages */
+.alert {
+  margin-top: 1rem;
+}
