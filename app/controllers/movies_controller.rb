@@ -41,6 +41,17 @@ class MoviesController < ApplicationController
     end
   end
 
+  def search_tmdb
+    query = params[:search][:query].to_s.strip
+    results = TmdbService.search(query)
+    if results.empty?
+      flash[:alert] = "'#{query}' was not found in TMDb."
+    else
+      flash[:notice] = "Found #{results.length} movie(s) matching '#{query}'."
+    end
+    redirect_to movies_path
+  end
+
   def destroy
     @movie = Movie.find(params[:id])
     @movie.destroy

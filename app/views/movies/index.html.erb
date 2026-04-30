@@ -1,35 +1,45 @@
-<h2>Todos os Filmes</h2>
+<h2>All Movies</h2>
 
-<%= link_to 'Adicionar Filme', new_movie_path, class: 'btn btn-primary mb-3' %>
+<div class="card mb-4 p-3">
+  <h5>Search TMDb for a movie</h5>
+  <%= form_with url: search_tmdb_path, method: :post, local: true do %>
+    <div class="mb-2">
+      <%= label_tag 'search_query', 'Search Terms', class: 'form-label' %>
+      <%= text_field_tag 'search[query]', '', id: 'search_query', class: 'form-control', placeholder: 'Movie title...' %>
+    </div>
+    <%= submit_tag 'Search TMDb', class: 'btn btn-outline-primary' %>
+  <% end %>
+</div>
+
+<%= link_to 'Add new movie', new_movie_path, class: 'btn btn-primary mb-3' %>
 
 <table class="table table-striped table-hover">
   <thead class="table-dark">
     <tr>
       <th>
-        <%= link_to 'Título', movies_path(sort: 'title'),
+        <%= link_to 'Movie Title', movies_path(sort: 'title'),
             id: 'title_header',
             class: ('highlight' if @sort_by == 'title') %>
       </th>
-      <th>Classificação</th>
+      <th>Rating</th>
       <th>
-        <%= link_to 'Data de Lançamento', movies_path(sort: 'release_date'),
+        <%= link_to 'Release Date', movies_path(sort: 'release_date'),
             id: 'release_date_header',
             class: ('highlight' if @sort_by == 'release_date') %>
       </th>
-      <th>Ações</th>
+      <th>Actions</th>
     </tr>
   </thead>
   <tbody>
     <% @movies.each do |movie| %>
       <tr>
         <td><%= link_to movie.title, movie_path(movie) %></td>
-        <td><%= movie.rating %></td>
+        <td><strong><%= movie.rating %></strong></td>
         <td><%= movie.release_date&.strftime('%d/%m/%Y') %></td>
         <td>
-          <%= link_to 'Editar', edit_movie_path(movie), class: 'btn btn-sm btn-warning' %>
-          <%= link_to 'Excluir', movie_path(movie),
-              method: :delete,
-              data: { turbo_method: :delete, turbo_confirm: 'Tem certeza?' },
+          <%= link_to 'Edit', edit_movie_path(movie), class: 'btn btn-sm btn-warning' %>
+          <%= link_to 'Delete', movie_path(movie),
+              data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' },
               class: 'btn btn-sm btn-danger' %>
         </td>
       </tr>

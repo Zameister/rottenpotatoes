@@ -3,7 +3,7 @@
     <h2 class="card-title"><%= @movie.title %></h2>
 
     <ul class="list-group list-group-flush mb-3">
-      <li class="list-group-item"><strong>Classificação:</strong> <%= @movie.rating %></li>
+      <li class="list-group-item"><strong>Classificação:</strong> <%= @movie.rating %> — <%= @movie.rating_label %></li>
       <li class="list-group-item"><strong>Data de Lançamento:</strong> <%= @movie.release_date&.strftime('%d/%m/%Y') %></li>
       <li class="list-group-item"><strong>Descrição:</strong> <%= @movie.description %></li>
     </ul>
